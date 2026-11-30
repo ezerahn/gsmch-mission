@@ -183,7 +183,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .bd-flat{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;font-size:13px}
 .bd-flat .n{font-weight:600}.bd-flat .v{font-variant-numeric:tabular-nums;font-weight:700}
 
-.mo th.ph{min-width:84px;background:#FBF3DC;color:#8A6A45;border-left:1px dashed #D9C79A}.mo th.ph span{display:block;font-size:10px;font-weight:500;opacity:.85}.mo td.ph{background:#FFFBEF;border-left:1px dashed #E6D9B5}.mo .secl{position:sticky;left:10px;display:inline-block;white-space:nowrap}.chk-card{background:#fff;border:1px solid #E7E0D2;border-radius:18px;padding:18px 20px;margin-bottom:8px}.chk-sub{font-size:13px;color:#7A7266;line-height:1.6;margin-bottom:6px}.chk-h{font-size:13px;font-weight:800;color:#8A6A45;margin:14px 0 6px}.chk-list{list-style:none;margin:0;padding:0}.chk-list li{display:flex;gap:12px;padding:11px 0;border-top:1px solid #F0EADF}.chk-box{flex:none;width:18px;height:18px;border:2px solid #B9A98C;border-radius:4px;margin-top:2px}.chk-box.dot{border-radius:50%;border-color:#CFC6B4}.chk-t{font-weight:700;font-size:14.5px;color:#2B2620}.chk-d{font-size:13px;color:#5E574C;line-height:1.65;margin-top:3px}.chk-w{display:inline-block;font-size:12px;color:#1F6E5C;background:#E8F2EE;border-radius:999px;padding:2px 10px;margin-top:6px;font-weight:600}</style></head><body><div class="wrap">
+.mo th.ph{min-width:84px;background:#FBF3DC;color:#8A6A45;border-left:1px dashed #D9C79A}.mo th.ph span{display:block;font-size:10px;font-weight:500;opacity:.85}.mo td.ph{background:#FFFBEF;border-left:1px dashed #E6D9B5}.mo .secl{position:sticky;left:10px;display:inline-block;white-space:nowrap}.chk-card{background:#fff;border:1px solid #E7E0D2;border-radius:18px;padding:18px 20px;margin-bottom:8px}.chk-sub{font-size:13px;color:#7A7266;line-height:1.6;margin-bottom:6px}.chk-h{font-size:13px;font-weight:800;color:#8A6A45;margin:14px 0 6px}.chk-list{list-style:none;margin:0;padding:0}.chk-list li{display:flex;gap:12px;padding:11px 0;border-top:1px solid #F0EADF}.chk-box{flex:none;width:18px;height:18px;border:2px solid #B9A98C;border-radius:4px;margin-top:2px}.chk-box.dot{border-radius:50%;border-color:#CFC6B4}.chk-t{font-weight:700;font-size:14.5px;color:#2B2620}.chk-d{font-size:13px;color:#5E574C;line-height:1.65;margin-top:3px}.chk-w{display:inline-block;font-size:12px;color:#1F6E5C;background:#E8F2EE;border-radius:999px;padding:2px 10px;margin-top:6px;font-weight:600}tr.yn td{font-size:12px;color:#8A6A45;background:#FBF7EE;font-weight:600;white-space:normal;line-height:1.45;vertical-align:top}</style></head><body><div class="wrap">
 <div class="topbar"><a class="chatbtn" href="https://claude.ai/chat/712ab00d-830d-4c7d-9c0b-af9a49131e2d" target="_blank" rel="noopener">💬 작업 대화</a></div>
 <div class="crumb">선한목자교회 · 총여선교회 사업단</div>
 <div class="head"><div><h1>사업단 재무 대시보드</h1>
@@ -379,6 +379,17 @@ TABS.forEach(([id,lab],i)=>{const b=document.createElement('button');b.className
 })();
 
 /* ---- COST / SALES shared ---- */
+var CAT_THROUGH={2026:'1~5월'}; // 이 화면(항목 분류)에 반영된 기간 — 갱신 시 수정
+function yNote(y,store){
+ var p=CAT_THROUGH[y]?CAT_THROUGH[y]+'만 반영':'12개월';
+ if(store==='합산'){
+  if(y===2023) return '서점·카페·식당 운영 · 12개월';
+  if(y===2024) return '서점·카페 12개월 + 식당 1~4월 (식당 4월 종료)';
+  return '서점·카페 운영 · '+p;
+ }
+ if(store==='식당'){ if(y===2023) return '12개월'; if(y===2024) return '1~4월 (4월 운영 종료)'; return '운영 없음'; }
+ return p;
+}
 function catView(el,kind){ // kind 'exp'|'inc'
  const src=kind==='exp'?D.expS:D.incS;const label=kind==='exp'?'비용':'매출';
  const stores=['합산','서점','카페','식당'];let sel='합산';
@@ -388,12 +399,13 @@ function catView(el,kind){ // kind 'exp'|'inc'
   let h=`<div class="seg" id="cs">`+stores.filter(hasStore).map(s=>`<button data-s="${s}" class="${s===sel?'on':''}">${s}</button>`).join('')+`</div>`;
   // 최신연도 도넛
   const cat=catFor(latest,sel);const items=Object.entries(cat).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).map((e,i)=>({name:e[0],val:e[1],color:catColor(e[0],i)}));
-  h+=`<div class="card"><h3>${sel} · ${label} 구조 (${latest}년)</h3><div class="row2"><div>`+donut(items)+`</div><div><div class="scroll"><table><tr><th>항목</th><th>금액</th><th>비중</th></tr>`;
+  h+=`<div class="card"><h3>${sel} · ${label} 구조 (${latest}년)</h3><div class="note">${yNote(latest,sel)}</div><div class="row2"><div>`+donut(items)+`</div><div><div class="scroll"><table><tr><th>항목</th><th>금액</th><th>비중</th></tr>`;
   const tot=items.reduce((a,b)=>a+b.val,0)||1;items.forEach(it=>h+=`<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${it.color};margin-right:6px"></i>${it.name}</td><td>${won(it.val)}</td><td>${(it.val/tot*100).toFixed(1)}%</td></tr>`);
   h+=`<tr class="sum"><td>합계</td><td>${won(tot)}</td><td>100%</td></tr></table></div></div></div></div>`;
   // 연도별 카테고리 금액표(desc)
   const allcats=[...new Set([].concat(...years.map(y=>Object.keys(catFor(y,sel)))))];
   h+=`<div class="card"><h3>${sel} · 연도별 ${label} 항목 (금액)</h3><div class="note">최신 연도 위</div><div class="scroll"><table><tr><th>항목</th>`+yearsDesc.map(y=>`<th>${y}</th>`).join('')+`</tr>`;
+  h+=`<tr class="yn"><td>비고</td>`+yearsDesc.map(y=>`<td>${yNote(y,sel)}</td>`).join('')+`</tr>`;
   allcats.forEach(c=>{h+=`<tr><td>${c}</td>`+yearsDesc.map(y=>{const v=catFor(y,sel)[c]||0;return `<td>${v?won(v):'-'}</td>`;}).join('')+`</tr>`;});
   h+=`<tr class="sum"><td>합계</td>`+yearsDesc.map(y=>{const t=Object.values(catFor(y,sel)).reduce((a,b)=>a+b,0);return `<td>${won(t)}</td>`;}).join('')+`</tr></table></div></div>`;
   el.innerHTML=h;el.querySelector('#cs').onclick=e=>{if(e.target.dataset.s){sel=e.target.dataset.s;render();}};
