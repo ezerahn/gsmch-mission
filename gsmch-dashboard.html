@@ -397,11 +397,14 @@ function catView(el,kind){ // kind 'exp'|'inc'
  function hasStore(store){return years.some(y=>{const c=catFor(y,store);return Object.keys(c).length;});}
  function render(){
   let h=`<div class="seg" id="cs">`+stores.filter(hasStore).map(s=>`<button data-s="${s}" class="${s===sel?'on':''}">${s}</button>`).join('')+`</div>`;
-  // 최신연도 도넛
-  const cat=catFor(latest,sel);const items=Object.entries(cat).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).map((e,i)=>({name:e[0],val:e[1],color:catColor(e[0],i)}));
-  h+=`<div class="card"><h3>${sel} · ${label} 구조 (${latest}년)</h3><div class="note">${yNote(latest,sel)}</div><div class="row2"><div>`+donut(items)+`</div><div><div class="scroll"><table><tr><th>항목</th><th>금액</th><th>비중</th></tr>`;
+  // 최신연도 + 직전연도 도넛
+  yearsDesc.filter(y=>Object.values(catFor(y,sel)).some(v=>v>0)).slice(0,2).forEach(function(yy){
+  const cat=catFor(yy,sel);const items=Object.entries(cat).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).map((e,i)=>({name:e[0],val:e[1],color:catColor(e[0],i)}));
+  if(!items.length) return;
+  h+=`<div class="card"><h3>${sel} · ${label} 구조 (${yy}년)</h3><div class="note">${yNote(yy,sel)}</div><div class="row2"><div>`+donut(items)+`</div><div><div class="scroll"><table><tr><th>항목</th><th>금액</th><th>비중</th></tr>`;
   const tot=items.reduce((a,b)=>a+b.val,0)||1;items.forEach(it=>h+=`<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${it.color};margin-right:6px"></i>${it.name}</td><td>${won(it.val)}</td><td>${(it.val/tot*100).toFixed(1)}%</td></tr>`);
   h+=`<tr class="sum"><td>합계</td><td>${won(tot)}</td><td>100%</td></tr></table></div></div></div></div>`;
+  });
   // 연도별 카테고리 금액표(desc)
   const allcats=[...new Set([].concat(...years.map(y=>Object.keys(catFor(y,sel)))))];
   h+=`<div class="card"><h3>${sel} · 연도별 ${label} 항목 (금액)</h3><div class="note">최신 연도 위</div><div class="scroll"><table><tr><th>항목</th>`+yearsDesc.map(y=>`<th>${y}</th>`).join('')+`</tr>`;
