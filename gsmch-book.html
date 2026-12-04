@@ -44,5 +44,5 @@ ul.ch a{font-size:14px;font-weight:700;color:var(--g);text-decoration:none;text-
 </div>
 <script>
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p));try{localStorage.setItem('bookTab',t.dataset.p)}catch(e){}});
-(function(){let k='v1';try{k=localStorage.getItem('bookTab')||k}catch(e){}(document.querySelector('.tab[data-p="'+k+'"]')||document.querySelector('.tab')).click();})();
+(function(){let k='v1';try{k=localStorage.getItem('bookTab')||k}catch(e){}var h=location.hash.slice(1);if(h&&document.getElementById(h))k=h;(document.querySelector('.tab[data-p="'+k+'"]')||document.querySelector('.tab')).click();})();
 </script></body></html>

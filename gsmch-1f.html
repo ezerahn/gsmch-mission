@@ -268,6 +268,8 @@
 
   .docs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
   .docs.last{margin-bottom:14px}
+.docs.four{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.docs.four{grid-template-columns:1fr}}
   .vend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
     border-radius:12px;padding:12px 18px;margin-bottom:36px;text-decoration:none;color:inherit;transition:.16s}
   .vend:hover{border-color:#07913B}
@@ -626,7 +628,7 @@
   <span class="go" style="color:#3d6b4f">목차 보기 →</span>
 </a>
 
-  <div class="docs last">
+  <div class="docs last four">
     <a class="doc" href="gsmch-manual-v2.html">
       <div class="doc-top">
         <div class="doc-ico">📘</div>
@@ -658,6 +660,15 @@
       <h3>로뎀카페 운영 매뉴얼</h3>
       <p>12.02판 · 한눈에 보기 · 하루 흐름 · 주문 · 결제 · 시재 · 음료 레시피 · 빵 · 디저트까지 카페 현장 운영 기준을 담았습니다.</p>
       <div class="doc-list"><span class="chip">1~2장 하루 운영</span><span class="chip">3~4장 주문 · 시재</span><span class="chip">5~6장 레시피 · 빵</span></div>
+      <span class="doc-go">›</span>
+    </a>
+    <a class="doc" href="gsmch-book.html#remodel">
+      <div class="doc-top">
+        <div class="doc-ico">📒</div>
+        <span class="doc-tag gold">별책</span>
+      </div>
+      <h3>1층 성전보수 기록</h3>
+      <p>2026 · 개요 · 추진 경과 · 공간 설계 · 기물 · 운영 결정 · 오픈</p>
       <span class="doc-go">›</span>
     </a>
   </div>
